@@ -14,7 +14,7 @@
 | 見たい物 | 場所 |
 | --- | --- |
 | 動いている物（URL） | AI ニュースの自動配信 <https://ai-impact-radar-brief.pages.dev/> ／ PDF ツール <https://paperpilot-7ya.pages.dev/> |
-| ソースコード | LLM 呼び出しの共通モジュール：別の倉庫 `llm-bridge`（公開準備中）。npm の依存なしで、`node --test tests/bridge.test.mjs tests/api.test.mjs tests/exit.test.mjs` が動く（自動試験 31 件・生成 AI は呼ばない） |
+| ソースコード | LLM 呼び出しの共通モジュール：別の倉庫 [llm-bridge](https://github.com/Okame3/llm-bridge)。npm の依存なしで、`node --test tests/bridge.test.mjs tests/api.test.mjs tests/exit.test.mjs` が動く（自動試験 31 件・生成 AI は呼ばない） |
 | 作りの説明（構成図つき） | [docs/llm-bridge.md](docs/llm-bridge.md)／[docs/ai-news.md](docs/ai-news.md)／[docs/research.md](docs/research.md) |
 
 ---
@@ -27,7 +27,7 @@
 - **作った物**：生成 AI の呼び出し口を一つにまとめたモジュール。アプリはプロバイダもモデルも推論レベルも知らず、設定ファイル一つで Claude（Agent SDK）・Codex・Anthropic API を切り替える。使用量の記録、API 利用時の事前の費用の概算、失敗の分類、Codex のセッション記録の保存を抑える設定も持つ。
 - **結果**：自作の 10 以上のプロジェクトがこの口を使っている。各アプリに重複していた切り替え・設定・利用枠の判定を一か所に集めた。自動試験 31 件。Windows の Node.js が通信の直後に終了すると異常終了する不具合を、測って突き止めて回避した。
 
-見る場所：ソースは別の倉庫 `llm-bridge`（公開準備中）／作りの説明は [docs/llm-bridge.md](docs/llm-bridge.md)
+見る場所：ソースは別の倉庫 [llm-bridge](https://github.com/Okame3/llm-bridge)／作りの説明は [docs/llm-bridge.md](docs/llm-bridge.md)
 
 ### 2. AI ニュースの自動配信
 
