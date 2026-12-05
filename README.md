@@ -14,7 +14,7 @@
 | 見たい物 | 場所 |
 | --- | --- |
 | 動いている物（URL） | AI ニュースの自動配信 <https://ai-impact-radar-brief.pages.dev/> ／ PDF ツール <https://paperpilot-7ya.pages.dev/> |
-| ソースコード | LLM 呼び出しの共通モジュール：別の倉庫 [llm-bridge](https://github.com/Okame3/llm-bridge)。npm の依存なしで、`node --test tests/bridge.test.mjs tests/api.test.mjs tests/exit.test.mjs` が動く（自動試験 31 件・生成 AI は呼ばない） |
+| ソースコード | LLM 呼び出しの共通モジュール：別の倉庫 [llm-bridge](https://github.com/Okame3/llm-bridge)。npm の依存なしで、`node --test tests/bridge.test.mjs tests/api.test.mjs tests/exit.test.mjs` が動く（自動試験 31 件・生成 AI は呼ばない）／素材の MCP サーバ：別の倉庫 [background-forge](https://github.com/Okame3/background-forge) |
 | 作りの説明（構成図つき） | [docs/llm-bridge.md](docs/llm-bridge.md)／[docs/ai-news.md](docs/ai-news.md)／[docs/research.md](docs/research.md) |
 
 ---
@@ -45,10 +45,17 @@
 
 見る場所：[docs/research.md](docs/research.md)（初期の代表的な二つの実験の要約と、運用している仕組みの概要。コードと記録は研究用の非公開リポジトリ）
 
-### 4. そのほか
+### 4. AI が素材を「使ってよいか」確かめるための MCP サーバ（BackgroundForge）
+
+- **困りごと**：AI に Web サイトや動画を作らせると、著作権・肖像権を避けて記号や絵文字ばかりの画面になった。探す事より、その素材を使ってよいか（保存・加工・商用・再配布・AI での加工）が分からない事の方が重かった。音は特に、AI には中身が聞こえない。
+- **作った物**：フリー素材の検索・採用・加工と出典の管理を一つにまとめ、MCP サーバとして Claude Code・Codex から呼べるようにした道具の、公開用に組み直した版。提供元ごとの決まり（19 の札・規約の短い引用と要約つき）と素材ごとのライセンスと実際の使い方を分けて判定し、根拠と「まだ確かめていない事」を一緒に返す。確かめが済むまでは先へ進めない。音の素材には、長さ・大きさ・無音・ループの継ぎ目などを字と数にした札を付ける。
+- **結果**：手元の版は、上の 2 のニュースと G検定の仕組みを含む、ほかの自作アプリが使ってきた。公開版は研究・レビュー用の未完成版で、自動試験 55 件と音の札の試験 11 件が通る。新しい環境での起動の通しなど、確かめていない所は README の「限界と未確認」に書いた。
+
+見る場所：ソースは別の倉庫 [background-forge](https://github.com/Okame3/background-forge)
+
+### 5. そのほか
 
 - **G検定の練習問題の生成・検査・配信**：G検定の公式の例題や公開されている過去問だけでは、幅広いシラバスを続けて演習するには、問題の数や範囲に限りがある。そこで、シラバスと AI 分野の最新の動向（上の 2 のニュース）をもとに、独自の練習問題と解説を生成・検査・配信する仕組みを作った。正解の理由・選択肢ごとの解説・試験の要点を付けて、2026 年 7 月から毎朝 10 問を Discord へ自動で出している。最初の 320 問から、補強と新しい問題を足して 441 問。確認の済んでいない解説は出さず、問題と正解だけを出す形にして、誤った解説が届かないようにした。自動試験 50 件。作りの説明は [docs/study-site.md](docs/study-site.md)
-- **素材管理の MCP サーバ**：AI に Web サイトを作らせると、著作権・肖像権を避けて記号や絵文字ばかりの画面になった。フリー素材の検索・採用・加工と出典（著作権表示）の管理を一つにまとめ、MCP サーバとして Claude Code・Codex から道具として呼べるようにした。上の 2 のニュースと G検定の仕組みを含む、ほかの自作アプリが使っている。（ソースは未公開）
 - **PDF ツール**：<https://paperpilot-7ya.pages.dev/> 。Web 版（14 機能）は PDF をブラウザの中で処理し、ファイルを外へ送らない。デスクトップ版（Python）と合わせて 27 機能。道具そのものは生成 AI を呼ばない。
 
 ### 現職の業務で作ったアプリ
